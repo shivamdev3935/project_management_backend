@@ -13,7 +13,7 @@ import {
 } from "../controllers/auth.controllers.js";
 import { validate } from "../middlewares/validator.middlewares.js";
 import {
-   userCurrentPasswordValidator,
+   userChangeCurrentPasswordValidator,
    userForgetPasswordRequestValidator,
    userLoginValidation,
    userRegisterValidation,
@@ -32,14 +32,14 @@ router.route("/login").post(userLoginValidation(), validate, login);
 
 router.route("/verify-email/:verificationToken").get(verifyEmail);
 
-router.route("/refresh-access-token").get(refreshAccessToken);
+router.route("/refresh-access-token").post(refreshAccessToken);
 
 router
    .route("/forgot-password-request")
    .post(userForgetPasswordRequestValidator(), validate, forgotPasswordRequest);
 
 router
-   .route("/reset-forgot-password")
+   .route("/reset-forgot-password/:resetToken")
    .post(userResetForgetPasswordValidator(), validate, resetForgotPassword);
 
 //secure route
@@ -55,7 +55,7 @@ router
    .route("/change-current-password")
    .post(
       verifyJWT,
-      userCurrentPasswordValidator(),
+      userChangeCurrentPasswordValidator(),
       validate,
       changeCurrentPassword,
    );

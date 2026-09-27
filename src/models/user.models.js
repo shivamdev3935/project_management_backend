@@ -110,7 +110,7 @@ userSchema.methods.generateAccessToken = function () {
 };
 
 userSchema.methods.generateTemporaryTokens = function(){
-   const unhashedToken = crypto.randomBytes(20).toString()
+   const unhashedToken = crypto.randomBytes(20).toString("hex")
    const hashedToken = crypto.createHash("sha256").update(unhashedToken).digest("hex")
    const tokenExpiry = Date.now() + (20*60*1000)
 

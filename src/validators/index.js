@@ -73,14 +73,17 @@ const userGetCurrentPasswordValidator = () => {
    ];
 };
 
-const userCurrentPasswordValidator = () => {
+const userChangeCurrentPasswordValidator = () => {
    return [
-      body("email")
+      body("oldPassword")
          .notEmpty()
-         .withMessage("Email is required")
+         .withMessage("Old password is required"),
+      body("newPassword")
+         .notEmpty()
+         .withMessage("new password is required")
          .bail()
-         .isEmail()
-         .withMessage("Invalid email format"),
+         .isLength({min: 8, max: 64})
+         .withMessage("New password must be between 8 to 64")
    ];
 };
 
@@ -110,7 +113,7 @@ export {
    userRegisterValidation,
    userLoginValidation,
    userGetCurrentPasswordValidator,
-   userCurrentPasswordValidator,
+   userChangeCurrentPasswordValidator,
    userResetForgetPasswordValidator,
    userForgetPasswordRequestValidator
 };

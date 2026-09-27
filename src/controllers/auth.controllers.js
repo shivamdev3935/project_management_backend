@@ -8,6 +8,7 @@ import {
    sendEmail,
 } from "../utils/mail.js";
 import jwt from "jsonwebtoken";
+import crypto from "crypto"
 
 const generateAccessAndRefreshToken = async (userId) => {
    try {
@@ -153,7 +154,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
 
    const hashedVerificationToken = crypto
       .createHash("sha256")
-      .update(unhashedToken)
+      .update(verificationToken)
       .digest("hex");
 
    const user = await User.findOne({
@@ -176,7 +177,7 @@ const verifyEmail = asyncHandler(async (req, res) => {
       .json(
          new ApiResponse(
             200,
-            user.isEmailVerified,
+            {},
             "Email Verified successfully",
          ),
       );
@@ -215,8 +216,8 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
          secure: true,
       };
 
-      return;
-      res.status(200)
+      return res
+         .status(200)
          .cookie("accessToken", accessToken, cookieOptions)
          .cookie("refreshToken", newRefreshToken, cookieOptions)
          .json(new ApiResponse(200, {}, "Access token refresh successfully"));
@@ -257,7 +258,7 @@ const resendEmailVerification = asyncHandler(async (req, res) => {
       .json(
          new ApiResponse(
             200,
-            { user: emailVerificationToken },
+            { user },
             "verification token send successfully",
          ),
       );
@@ -307,7 +308,7 @@ const forgotPasswordRequest = asyncHandler(async (req, res) => {
       subject: "verify your email",
       mailgenContent: forgotPasswordMailgenContent(
          user.username,
-         `${req.protocol}://${req.get("host")}forgot-password/${unhashedToken}`,
+         `${req.protocol}://${req.get("host")}/reset-forgot-password/${unhashedToken}`,
       ),
    });
 
