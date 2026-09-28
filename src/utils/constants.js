@@ -7,10 +7,10 @@ export const userRoleEnums = {
 export const availableUserRoleEnums = Object.values(userRoleEnums) 
 
 
-export const taskRoleEnums = {
+export const taskStatusEnums = {
     TODO: "todo",
     IN_PROGRESS:"in_progress",
     DONE: "done"
 }
 
-export const availableTaskRoleEnums = Object.values(taskRoleEnums)
+export const availableTaskStatusEnums = Object.values(taskStatusEnums)
