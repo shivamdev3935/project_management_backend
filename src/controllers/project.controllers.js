@@ -3,15 +3,9 @@ import ApiResponse from "../utils/api-response.js";
 import asyncHandler from "../utils/async-handler.js";
 import { User } from "../models/user.models.js";
 import { ProjectMember } from "../models/projectMember.models.js";
-import {
-   emailVerficationMailgenContent,
-   forgotPasswordMailgenContent,
-   sendEmail,
-} from "../utils/mail.js";
 import { Project } from "../models/project.models.js";
 import mongoose from "mongoose";
 import { availableUserRoleEnums, userRoleEnums } from "../utils/constants.js";
-
 
 const getProjects = asyncHandler(async(req, res) => {
    const projects = await ProjectMember.aggregate([

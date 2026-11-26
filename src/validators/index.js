@@ -1,4 +1,5 @@
 import { body } from "express-validator";
+import { availableUserRoleEnums } from "../utils/constants.js";
 
 const userRegisterValidation = () => {
    return [
@@ -109,11 +110,41 @@ const userResetForgetPasswordValidator = () => {
    ];
 };
 
+const createProjectValidator = () => {
+   return [
+      body('name')
+         .notEmpty()
+         .withMessage("Name is required"),
+      body("description")
+         .optional()
+   ]
+}
+
+const addMemberToProjectValidator = () => {
+   return [
+      body("email")
+        .trim()
+        .notEmpty()
+        .withMessage("Email is required")
+        .bail()
+        .isEmail()
+        .withMessage("Invalid email "),
+      body("role")
+        .notEmpty()
+        .withMessage("role is required")
+        .bail()
+        .isIn(availableUserRoleEnums)
+        .withMessage("role is invalid")
+   ]
+}
+
 export {
    userRegisterValidation,
    userLoginValidation,
    userGetCurrentPasswordValidator,
    userChangeCurrentPasswordValidator,
    userResetForgetPasswordValidator,
+   createProjectValidator,
+   addMemberToProjectValidator,
    userForgetPasswordRequestValidator
 };

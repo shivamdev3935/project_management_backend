@@ -25,9 +25,9 @@ export const validateProjectPermission = (roles = []) => {
       req.user.role = givenRole;
 
       if (!roles.includes(givenRole)) {
-         throw new ApiError(404, "you can not permission to do this tasks");
+         throw new ApiError(403, "you can not permission to do this tasks");
       }
 
       next();
    });
-};
+};  
