@@ -1,12 +1,10 @@
 import ApiError from "../utils/api-error.js";
 import ApiResponse from "../utils/api-response.js";
 import asyncHandler from "../utils/async-handler.js";
-import { User } from "../models/user.models.js";
-import { ProjectMember } from "../models/projectMember.models.js";
 import { Project } from "../models/project.models.js";
-import mongoose, { mongo } from "mongoose";
-import { availableUserRoleEnums, userRoleEnums } from "../utils/constants.js";
+import mongoose from "mongoose";
 import { Task } from "../models/task.models.js";
+import { SubTask } from "../models/subTask.models.js";
 
 const getTasks = asyncHandler(async(req, res) => {
     const {projectId} = req.params
@@ -72,7 +70,9 @@ const getTaskById = asyncHandler(async(req, res) => {
     const {taskId} = req.params
     const task = await Task.aggregate([
         {
-            $match: new mongoose.Types.ObjectId(taskId) 
+            $match: {
+                _id: new mongoose.Types.ObjectId(taskId) 
+            }
         },
         {
             $lookup: {
@@ -135,23 +135,105 @@ const getTaskById = asyncHandler(async(req, res) => {
 })
 
 const updateTask = asyncHandler(async(req, res) => {
-    //get tasks
+    const {title, description} = req.body
+    const {taskId} = req.params
+
+    const updatedTask = await Task.findByIdAndUpdate(
+        taskId,
+        {
+            title,
+            description
+        },
+        {
+            new : true
+        }
+    )
+
+    if (!updatedTask) {
+        throw new ApiError(400, "task updation failed")
+    }
+
+    return res
+      .status(200)
+      .json(new ApiResponse(200, updatedTask, "task update successfully"))
 })
 
 const deleteTask = asyncHandler(async(req, res) => {
-    //get tasks
+    const {taskId} = req.params
+
+    const deletedTask = await Task.findByIdAndDelete(taskId)
+    if (!deletedTask) {
+        throw new ApiError(200, "task deletion failed")
+    }
+
+    return res.status(200).json(new ApiResponse(200, {}, "task deletion failed"))
+
 })
 
 const createSubTask = asyncHandler(async(req, res) => {
-    //get tasks
+    const {title} = req.body
+    const {taskId} = req.params
+
+    if(!taskId){
+        throw new ApiError(404, "Invalid task id ")
+    }
+
+    const subtask = await SubTask.create({
+        title,
+        task: new mongoose.Types.ObjectId(taskId),
+        createdBy: new mongoose.Types.ObjectId(req.user._id)
+    })
+
+    if (!subtask) {
+        throw new ApiError(401, "Error while creating subtask")
+    }
+
+    return res
+      .status(201)
+      .json(new ApiResponse(201, subtask, "Subtask created successfully"))
 })
 
 const updateSubtask = asyncHandler(async(req, res) => {
-    //get tasks
+    const {title} = req.body
+    const {subTaskId} = req.params
+
+    if (!subTaskId) {
+        throw new ApiError(400, "Invalid subtask ")
+    }
+
+    const updatedSubtask = await SubTask.findByIdAndUpdate(
+        subTaskId, 
+        {
+            title
+        },
+        {
+            new: true
+        }
+    )
+
+    if(!updateSubtask){
+        throw new ApiError(401, "subtask updation failed")
+    }
+
+    return res.status(200).json(new ApiResponse(200, updatedSubtask, "subtask updated successfully"))
 })
 
 const deleteSubtask = asyncHandler(async(req, res) => {
-    //get tasks
+    const {subTaskId} = req.params
+
+    if (!subTaskId){
+        throw new ApiError(404, "Unauthorized request")
+    }
+
+    const deletedSubtask = await SubTask.findByIdAndDelete(subTaskId)
+
+    if (!deleteSubtask) {
+        throw new ApiError(400, "failed to delete")
+    }
+
+    return res.status(200).json(new ApiResponse(200, deletedSubtask, "subtask deleted successfully"))
+
+
 })
 
 

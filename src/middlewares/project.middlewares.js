@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 
 export const validateProjectPermission = (roles = []) => {
    asyncHandler(async (req, _, next) => {
-      const projectId = req.params;
+      const {projectId} = req.params;
 
       if (!projectId) {
          throw new ApiError(400, "project invalid");
