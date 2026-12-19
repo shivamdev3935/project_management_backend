@@ -1,10 +1,10 @@
 import asyncHandler from "../utils/async-handler.js";
 import ApiError from "../utils/api-error.js";
-import ProjectMember from "../models/projectMember.models.js";
+import {ProjectMember} from "../models/projectMember.models.js";
 import mongoose from "mongoose";
 
 export const validateProjectPermission = (roles = []) => {
-   asyncHandler(async (req, _, next) => {
+   return asyncHandler(async (req, _, next) => {
       const {projectId} = req.params;
 
       if (!projectId) {

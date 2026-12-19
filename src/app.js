@@ -4,6 +4,8 @@ import cookieParser from "cookie-parser";
 
 import { healthcheckRoute } from "./controllers/healthcheck.controllers.js";
 import authRouter from "./routes/auth.routes.js"
+import projectRouter from "./routes/project.routes.js"
+import taskRouter from "./routes/task.routes.js"
 
 const app = express();
 
@@ -25,6 +27,8 @@ app.use(cookieParser())
 // route import 
 app.use("/api/v1/healthcheck", healthcheckRoute)
 app.use("/api/v1/auth", authRouter)
+app.use("/api/v1/project", projectRouter)
+app.use("/api/v1/task", taskRouter)
 
 app.get("/", (req, res) => {
    res.send("app is listening");

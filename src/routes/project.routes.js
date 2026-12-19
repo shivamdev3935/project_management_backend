@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+    addMemberToProject,
     getProjects,
     createProject,
     deleteMember,
@@ -7,9 +8,7 @@ import {
     getProjectById,
     updateMemberRole,
     getProjectMembers,
-    updateProject,
-    updateMemberRole,
-    addMemberToProject
+    updateProject
 } from "../controllers/project.controllers.js";
 import { validate } from "../middlewares/validator.middlewares.js";
 import {
@@ -52,15 +51,16 @@ router
     .route("/:projectId/members")
     .get(getProjectMembers)
     .post(
-        validateProjectPermission([userRoleEnums.ADMIN]),
+        validateProjectPermission([userRoleEnums.ADMIN,userRoleEnums.PROJECT_ADMIN]),
         addMemberToProjectValidator(), 
         validate,
+        addMemberToProject
     )
 
 router
     .route("/:projectId/members/:userId")
     .put(
-        validateProjectPermission([userRoleEnums.ADMIN]), 
+        validateProjectPermission([userRoleEnums.ADMIN, userRoleEnums.PROJECT_ADMIN]), 
         addMemberToProjectValidator(),
         validate,
         updateMemberRole
